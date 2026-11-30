@@ -93,17 +93,22 @@ module.exports = defineConfig([
   },
 
   // Angular templates
+
   {
     files: ['**/*.html'],
 
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
 
+    plugins: {
+      project,
+    },
+
     rules: {
       '@angular-eslint/template/prefer-control-flow': 'error',
       '@angular-eslint/template/eqeqeq': 'error',
+      'project/no-nested-template-ternary': 'error',
     },
   },
-
   // Architecture boundaries
   architecture,
 
@@ -121,6 +126,7 @@ module.exports = defineConfig([
     rules: {
       'project/project-structure': 'error',
       'project/http-client-location': 'error',
+      'project/feature-flags': 'error',
     },
   },
 

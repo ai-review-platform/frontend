@@ -84,12 +84,12 @@ test('Architecture rules', async (t) => {
 
   await writeFile(
     `${fixtures.feature}/model/value.constants.ts`,
-    'export const FEATURE_VALUE = 20;',
+    'export const REVIEW_VALUE = 20;',
   );
 
   await writeFile(
     `${fixtures.feature}/index.ts`,
-    "export { FEATURE_VALUE } from './model/value.constants';",
+    "export { REVIEW_VALUE } from './model/value.constants';",
   );
 
   await writeFile(`${fixtures.secondFeature}/index.ts`, 'export const SECOND_VALUE = 30;');
@@ -120,8 +120,8 @@ test('Architecture rules', async (t) => {
     await writeFile(
       file,
       `
-      import { FEATURE_VALUE } from '@features/architecture-test';
-      export const VALUE = FEATURE_VALUE;
+      import { REVIEW_VALUE } from '@features/architecture-test';
+      export const VALUE = REVIEW_VALUE;
       `,
     );
 
@@ -134,8 +134,8 @@ test('Architecture rules', async (t) => {
     await writeFile(
       file,
       `
-      import { FEATURE_VALUE } from '@features/architecture-test';
-      export const VALUE = FEATURE_VALUE;
+      import { REVIEW_VALUE } from '@features/architecture-test';
+      export const VALUE = REVIEW_VALUE;
       `,
     );
 
@@ -216,8 +216,8 @@ test('Architecture rules', async (t) => {
     await writeFile(
       file,
       `
-      import { FEATURE_VALUE } from './value.constants';
-      export const VALUE = FEATURE_VALUE;
+      import { REVIEW_VALUE } from './value.constants';
+      export const VALUE = REVIEW_VALUE;
       `,
     );
 
@@ -230,8 +230,8 @@ test('Architecture rules', async (t) => {
     await writeFile(
       file,
       `
-      import { FEATURE_VALUE } from '@features/architecture-test/model/value.constants';
-      export const VALUE = FEATURE_VALUE;
+      import { REVIEW_VALUE } from '@features/architecture-test/model/value.constants';
+      export const VALUE = REVIEW_VALUE;
       `,
     );
 
@@ -248,8 +248,8 @@ test('Architecture rules', async (t) => {
     await writeFile(
       file,
       `
-      import { FEATURE_VALUE } from '../index';
-      export const VALUE = FEATURE_VALUE;
+      import { REVIEW_VALUE } from '../index';
+      export const VALUE = REVIEW_VALUE;
       `,
     );
 
@@ -448,8 +448,8 @@ test('Architecture rules', async (t) => {
     await writeFile(
       file,
       `
-      import { FEATURE_VALUE } from '../model/value.constants';
-      export const VALUE = FEATURE_VALUE;
+      import { REVIEW_VALUE } from '../model/value.constants';
+      export const VALUE = REVIEW_VALUE;
       `,
     );
 
@@ -506,5 +506,121 @@ test('Architecture rules', async (t) => {
     );
 
     await expectValid(file);
+  });
+  // ==========================================
+  // Angular template rules
+  // ==========================================
+
+  await t.test('Allows simple template ternary', async () => {
+    const file = `${fixtures.feature}/ui/simple.component.html`;
+
+    await writeFile(file, '<div>{{ a ? b : c }}</div>');
+
+    await expectValid(file);
+  });
+
+  await t.test('Forbids nested template ternary', async () => {
+    const file = `${fixtures.feature}/ui/nested.component.html`;
+
+    await writeFile(file, '<div>{{ a ? b : c ? d : e }}</div>');
+
+    await expectInvalid(file, 'project/no-nested-template-ternary');
+  });
+
+  await t.test('Forbids nested ternary in true branch', async () => {
+    const file = `${fixtures.feature}/ui/nested-true.component.html`;
+
+    await writeFile(file, '<div>{{ a ? (b ? c : d) : e }}</div>');
+
+    await expectInvalid(file, 'project/no-nested-template-ternary');
+  });
+
+  await t.test('Allows independent template ternaries', async () => {
+    const file = `${fixtures.feature}/ui/independent.component.html`;
+
+    await writeFile(file, '<div>{{ a ? b : c }} {{ d ? e : f }}</div>');
+
+    await expectValid(file);
+  });
+
+  await t.test('Forbids nested ternary in property binding', async () => {
+    const file = `${fixtures.feature}/ui/binding.component.html`;
+
+    await writeFile(file, '<div [title]="a ? b : c ? d : e"></div>');
+
+    await expectInvalid(file, 'project/no-nested-template-ternary');
+  });
+
+  await t.test('Allows logical expressions in templates', async () => {
+    const file = `${fixtures.feature}/ui/logical.component.html`;
+
+    await writeFile(file, '<div [hidden]="a && b && c"></div>');
+
+    await expectValid(file);
+  });
+
+  // ==========================================
+  // Feature flags
+  // ==========================================
+
+  await t.test('Allows importing feature flags', async () => {
+    const file = `${fixtures.feature}/model/flags.constants.ts`;
+
+    await writeFile(
+      file,
+      `
+      import { FEATURE_AI_REVIEW } from '@shared/config/feature-flags';
+
+      export const isReviewEnabled = FEATURE_AI_REVIEW;
+    `,
+    );
+
+    await expectValid(file);
+  });
+
+  await t.test('Forbids feature flags outside config', async () => {
+    const file = `${fixtures.feature}/model/local-flags.constants.ts`;
+
+    await writeFile(file, 'export const FEATURE_LOCAL = true;');
+
+    await expectInvalid(file, 'project/feature-flags', 'Feature flags must be declared in');
+  });
+
+  await t.test('Forbids invalid feature flag names', async () => {
+    const file = `${fixtures.feature}/model/invalid-flags.constants.ts`;
+
+    await writeFile(file, 'export const FEATURE_invalid = true;');
+
+    await expectInvalid(file, 'project/feature-flags', 'Feature flag names must follow');
+  });
+
+  await t.test('Forbids non-boolean feature flags', async () => {
+    const file = `${fixtures.feature}/model/boolean-flags.constants.ts`;
+
+    await writeFile(file, "export const FEATURE_INVALID = 'true';");
+
+    await expectInvalid(
+      file,
+      'project/feature-flags',
+      'Feature flags must have a boolean literal value',
+    );
+  });
+
+  await t.test('Forbids mutable feature flags', async () => {
+    const file = `${fixtures.feature}/model/mutable-flags.constants.ts`;
+
+    await writeFile(file, 'export let FEATURE_MUTABLE = true;');
+
+    await expectInvalid(
+      file,
+      'project/feature-flags',
+      'Feature flags must be declared using const',
+    );
+  });
+
+  await t.test('Allows centralized feature flags', async () => {
+    const messages = await lint('shared/config/feature-flags/feature-flags.constants.ts');
+
+    assert.deepEqual(messages, []);
   });
 });
