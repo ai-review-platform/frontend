@@ -2,10 +2,14 @@ const { test, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { ESLint } = require('eslint');
+const { execFile } = require('node:child_process');
+const { promisify } = require('node:util');
 
 const root = path.resolve(__dirname, '../../..');
 const app = path.join(root, 'src/app');
+
+const execFileAsync = promisify(execFile);
+const eslintPath = path.join(root, 'node_modules/eslint/bin/eslint.js');
 
 const fixtures = {
   feature: 'features/architecture-test',
@@ -26,22 +30,52 @@ async function writeFile(relativePath, content) {
 }
 
 async function lint(relativePath) {
-  const eslint = new ESLint({
-    cwd: root,
-    overrideConfigFile: path.join(root, 'eslint.config.js'),
-  });
+  const filePath = path.join(app, relativePath);
+  let stdout;
 
-  const results = await eslint.lintFiles([path.join(app, relativePath)]);
+  try {
+    const result = await execFileAsync(
+      process.execPath,
+      [eslintPath, '--config', path.join(root, 'eslint.config.js'), '--format', 'json', filePath],
+      {
+        cwd: root,
+        maxBuffer: 10 * 1024 * 1024,
+      },
+    );
+
+    stdout = result.stdout;
+  } catch (error) {
+    if (error.code !== 1 || !error.stdout) {
+      throw error;
+    }
+
+    stdout = error.stdout;
+  }
+
+  const results = JSON.parse(stdout);
 
   assert.equal(results.length, 1);
 
-  return results.flatMap((result) => result.messages);
+  const messages = results.flatMap((result) => result.messages);
+  const fatalErrors = messages.filter((message) => message.fatal);
+
+  assert.deepEqual(
+    fatalErrors,
+    [],
+    `ESLint parsing failed for ${relativePath}:\n${JSON.stringify(fatalErrors, null, 2)}`,
+  );
+
+  return messages;
 }
 
 async function expectValid(relativePath) {
   const messages = await lint(relativePath);
 
-  assert.deepEqual(messages, []);
+  assert.deepEqual(
+    messages,
+    [],
+    `Expected no violations in ${relativePath}:\n${JSON.stringify(messages, null, 2)}`,
+  );
 }
 
 async function expectInvalid(relativePath, ruleId, message) {
@@ -51,7 +85,14 @@ async function expectInvalid(relativePath, ruleId, message) {
     messages.some(
       (error) => error.ruleId === ruleId && (!message || error.message.includes(message)),
     ),
-    `Expected ${ruleId}, received: ${JSON.stringify(messages)}`,
+    [
+      `File: ${relativePath}`,
+      `Expected rule: ${ruleId}`,
+      message ? `Expected message: ${message}` : '',
+      `Received:\n${JSON.stringify(messages, null, 2)}`,
+    ]
+      .filter(Boolean)
+      .join('\n'),
   );
 }
 
@@ -135,7 +176,7 @@ test('Architecture rules', async (t) => {
       file,
       `
       import { REVIEW_VALUE } from '@features/architecture-test';
-      export const VALUE = REVIEW_VALUE;
+      export const REVIEW_VALUE_COPY = REVIEW_VALUE;
       `,
     );
 
@@ -507,6 +548,7 @@ test('Architecture rules', async (t) => {
 
     await expectValid(file);
   });
+
   // ==========================================
   // Angular template rules
   // ==========================================
@@ -572,7 +614,7 @@ test('Architecture rules', async (t) => {
       import { FEATURE_AI_REVIEW } from '@shared/config/feature-flags';
 
       export const isReviewEnabled = FEATURE_AI_REVIEW;
-    `,
+      `,
     );
 
     await expectValid(file);

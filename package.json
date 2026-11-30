@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "check": "npm run format:check && npm run lint && npm run lint:styles && npm run lint:structure && npm run lint:rules && npm run check-types && npm run test:unit",
+    "check": "npm run format:check && npm run lint && npm run lint:styles && npm run lint:structure && npm run check-types && npm run test:unit",
     "test": "ng test",
     "test:unit": "ng test --watch=false",
     "lint": "ng lint --max-warnings=0",

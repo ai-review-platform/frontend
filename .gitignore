@@ -48,3 +48,5 @@ Thumbs.db
 /playwright-report/
 /playwright/.cache/
 /playwright/.auth/
+/blob-report/
+/blob-reports/

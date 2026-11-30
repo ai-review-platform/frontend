@@ -1,0 +1,59 @@
+name: Infrastructure CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'eslint.config.*'
+      - '.stylelintrc*'
+      - 'stylelint.config.*'
+      - 'scripts/**'
+      - 'tsconfig*.json'
+      - 'angular.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/**'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'eslint.config.*'
+      - '.stylelintrc*'
+      - 'stylelint.config.*'
+      - 'scripts/**'
+      - 'tsconfig*.json'
+      - 'angular.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/**'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infrastructure-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: true
+  HUSKY: 0
+
+jobs:
+  infrastructure:
+    name: Infrastructure Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-frontend
+
+      - name: Test lint and architecture rules
+        run: npm run lint:rules
