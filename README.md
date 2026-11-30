@@ -1,59 +1,322 @@
-# Web
+# AI Code Review Assistant
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Веб-приложение для автоматизированного анализа исходного кода и формирования рекомендаций по его улучшению с использованием больших языковых моделей (LLM).
 
-## Development server
+**Статус проекта:** активная разработка. Frontend-инфраструктура настроена, бизнес-функциональность находится на этапе проектирования.
 
-To start a local development server, run:
+## Назначение
 
-```bash
-ng serve
+Проект предназначен для автоматизации предварительного Code Review, обнаружения потенциальных ошибок и повышения качества исходного кода.
+
+Основные цели:
+
+- Анализ исходного кода с использованием LLM.
+- Обнаружение потенциальных ошибок и проблем качества.
+- Формирование структурированных рекомендаций.
+- Классификация проблем по категориям и критичности.
+- Предоставление примеров исправления.
+- Оценка качества ответов языковых моделей.
+
+## MVP
+
+Планируемая функциональность первой версии:
+
+- Ввод исходного кода.
+- Поддержка JavaScript и TypeScript.
+- Отправка кода на анализ.
+- Получение структурированного результата Code Review.
+- Отображение обнаруженных проблем и рекомендаций.
+- Поддержка русского и английского языков интерфейса.
+
+## Технологический стек
+
+### Frontend
+
+- Angular
+- TypeScript
+- Angular Signals
+- RxJS
+- Angular Router
+- Angular HttpClient
+- SCSS
+- ngx-translate
+
+### Тестирование
+
+- Vitest
+- Angular TestBed
+- jsdom
+- Vitest Coverage V8
+- Playwright
+- Node.js Test Runner
+
+### Code Quality
+
+- ESLint
+- Angular ESLint
+- TypeScript ESLint
+- Stylelint
+- Prettier
+- Husky
+- Кастомные архитектурные проверки
+
+### Backend (Planned)
+
+- Go
+- net/http
+- REST API
+- JSON
+- OpenAPI
+
+### AI / LLM
+
+- Ollama
+- Qwen2.5-Coder 7B
+- Local GPU inference
+- Structured Output (Planned)
+- LLM Evals (Planned)
+
+## Архитектура
+
+Frontend использует адаптированный Feature-Sliced Design для Angular.
+
+Основные слои:
+
+- `app` — инициализация и глобальная конфигурация.
+- `pages` — страницы приложения.
+- `features` — бизнес-функциональность.
+- `shared` — общая техническая инфраструктура.
+
+Архитектурные требования описаны в [docs/architecture.md](docs/architecture.md).
+
+Правила работы AI-агентов описаны в [AGENTS.md](AGENTS.md).
+
+## Структура проекта
+
+```text
+.
+├── docs/                 # Документация проекта
+├── e2e/                  # End-to-end тесты
+├── public/
+│   └── i18n/             # Словари переводов
+├── scripts/              # Инфраструктурные проверки
+│   ├── architecture/
+│   ├── eslint/
+│   └── stylelint/
+├── src/
+│   └── app/
+│       ├── pages/
+│       ├── features/
+│       └── shared/
+├── .husky/               # Git hooks
+├── AGENTS.md
+├── angular.json
+├── eslint.config.js
+├── stylelint.config.mjs
+├── playwright.config.ts
+└── package.json
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Директории функциональных модулей создаются по мере необходимости.
 
-## Code scaffolding
+### Architecture Diagrams
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Диаграммы описывают целевую архитектуру MVP.
 
-```bash
-ng generate component component-name
-```
+| Диаграмма                                                  | Описание                        |
+| ---------------------------------------------------------- | ------------------------------- |
+| [System Context](docs/diagrams/system-context.svg)         | C4 Level 1                      |
+| [Container Diagram](docs/diagrams/container-diagram.svg)   | C4 Level 2                      |
+| [Backend Components](docs/diagrams/backend-components.svg) | C4 Level 3                      |
+| [Code Review Sequence](docs/diagrams/review-sequence.svg)  | Последовательность анализа кода |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### System Context
 
-```bash
-ng generate --help
-```
+![System Context](docs/diagrams/system-context.svg)
 
-## Building
+### Container Diagram
 
-To build the project run:
+![Container Diagram](docs/diagrams/container-diagram.svg)
 
-```bash
-ng build
-```
+## Локальный запуск
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Требования
 
-## Running unit tests
+- Node.js совместимой с Angular версии.
+- npm.
+- Git.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Установка зависимостей
 
 ```bash
-ng e2e
+npm ci
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Запуск приложения
 
-## Additional Resources
+```bash
+npm start
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Development server доступен по адресу:
+
+http://localhost:4200
+
+### Production build
+
+```bash
+npm run build
+```
+
+## Разработка
+
+Перед началом работы необходимо ознакомиться с архитектурным регламентом проекта.
+
+Общий порядок разработки:
+
+1. Определить архитектурную ответственность изменяемой функциональности.
+2. Реализовать необходимые изменения.
+3. Добавить или обновить соответствующие тесты.
+4. Выполнить форматирование.
+5. Запустить обязательные проверки.
+6. Выполнить дополнительные проверки согласно характеру изменений.
+7. Создать Git commit.
+
+### Форматирование
+
+```bash
+npm run format
+npm run format:check
+```
+
+### Линтинг
+
+```bash
+npm run lint
+npm run lint:fix
+npm run lint:styles
+npm run lint:styles:fix
+```
+
+### Архитектурные проверки
+
+```bash
+npm run lint:structure
+npm run lint:rules
+```
+
+### Проверка типов
+
+```bash
+npm run check-types
+```
+
+### Quality Gate
+
+```bash
+npm run check
+```
+
+Команда выполняет обязательные локальные проверки:
+
+- Prettier.
+- ESLint.
+- Stylelint.
+- Проверку архитектурной структуры.
+- Тесты инфраструктурных правил.
+- Проверку типов.
+- Unit и integration тесты.
+
+Husky автоматически запускает Quality Gate перед каждым Git commit. При наличии ошибок коммит блокируется.
+
+## Тестирование
+
+### Unit и integration
+
+Запуск в режиме наблюдения:
+
+```bash
+npm test
+```
+
+Однократный запуск:
+
+```bash
+npm run test:unit
+```
+
+### Coverage
+
+```bash
+npm run test:coverage
+```
+
+Coverage предназначен преимущественно для CI и не входит в локальный pre-commit.
+
+### End-to-end
+
+Перед первым запуском необходимо установить Chromium для Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+Запуск E2E-тестов:
+
+```bash
+npm run test:e2e
+```
+
+Интерактивный режим:
+
+```bash
+npm run test:e2e:ui
+```
+
+Запуск с отображением браузера:
+
+```bash
+npm run test:e2e:headed
+```
+
+Просмотр отчёта:
+
+```bash
+npm run test:e2e:report
+```
+
+## Локализация
+
+Приложение поддерживает русский и английский языки интерфейса.
+
+Файлы переводов:
+
+- `public/i18n/ru.json`
+- `public/i18n/en.json`
+
+Пользовательские тексты добавляются через ngx-translate.
+
+## Безопасность
+
+Ключи API языковых моделей и другие секреты не должны храниться в клиентском коде.
+
+Взаимодействие с LLM, требующее использования приватных ключей, должно выполняться через backend.
+
+## Roadmap
+
+- [x] Настройка frontend-инфраструктуры.
+- [x] Архитектурный контроль.
+- [x] Локализация.
+- [x] Unit и integration тестирование.
+- [x] E2E-тестирование.
+- [x] Локальный Quality Gate.
+- [ ] Проектирование MVP.
+- [ ] Проектирование backend.
+- [ ] Определение API-контрактов.
+- [ ] Интеграция LLM.
+- [ ] Реализация Code Review.
+- [ ] Structured Output.
+- [ ] LLM Evals.
+- [ ] Мониторинг стоимости и качества LLM.
+- [ ] CI/CD.
+- [ ] Развёртывание приложения.
