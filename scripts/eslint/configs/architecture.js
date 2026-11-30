@@ -1,0 +1,275 @@
+const { defineConfig } = require('eslint/config');
+const boundaries = require('eslint-plugin-boundaries');
+const importX = require('eslint-plugin-import-x');
+const path = require('node:path');
+
+const rootPath = path.resolve(__dirname, '../../..');
+
+module.exports = defineConfig([
+  {
+    files: ['src/**/*.ts'],
+
+    plugins: {
+      boundaries,
+      'import-x': importX,
+    },
+
+    settings: {
+      'boundaries/root-path': rootPath,
+
+      // Architecture layers
+      'boundaries/elements': [
+        {
+          type: 'page',
+          pattern: 'src/app/pages/*',
+        },
+        {
+          type: 'feature',
+          pattern: 'src/app/features/*',
+        },
+        {
+          type: 'shared',
+          pattern: 'src/app/shared/*/*',
+        },
+      ],
+
+      // Individual files
+      'boundaries/files': [
+        {
+          pattern: 'src/app/*.ts',
+          category: 'app',
+        },
+        {
+          pattern: 'src/app/__tests__/**',
+          category: 'app',
+        },
+        {
+          pattern: 'src/main.ts',
+          category: 'bootstrap',
+        },
+        {
+          pattern: '**/__tests__/**',
+          category: 'test',
+        },
+        {
+          pattern: '**/*.spec.ts',
+          category: 'test',
+        },
+      ],
+
+      // TypeScript alias resolution
+      'import/resolver': {
+        typescript: {
+          project: path.join(rootPath, 'tsconfig.json'),
+        },
+      },
+
+      'import-x/resolver': {
+        typescript: {
+          project: path.join(rootPath, 'tsconfig.json'),
+        },
+      },
+
+      'import-x/extensions': ['.ts', '.js'],
+
+      'import-x/parsers': {
+        '@typescript-eslint/parser': ['.ts'],
+      },
+    },
+
+    rules: {
+      ...boundaries.configs.strict.rules,
+
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          checkUnknownLocals: true,
+          checkInternals: true,
+
+          policies: [
+            // Bootstrap
+            {
+              from: {
+                file: { categories: 'bootstrap' },
+              },
+              allow: {
+                to: {
+                  file: { categories: 'app' },
+                },
+              },
+            },
+
+            // App
+            {
+              from: {
+                file: { categories: 'app' },
+              },
+              allow: {
+                to: [
+                  {
+                    file: { categories: 'app' },
+                  },
+                  {
+                    element: {
+                      type: ['page', 'feature', 'shared'],
+                    },
+                  },
+                ],
+              },
+            },
+
+            // Pages
+            {
+              from: {
+                element: { type: 'page' },
+              },
+              allow: {
+                to: {
+                  element: { type: ['feature', 'shared'] },
+                },
+              },
+            },
+
+            // Features
+            {
+              from: {
+                element: { type: 'feature' },
+              },
+              allow: {
+                to: {
+                  element: { type: 'shared' },
+                },
+              },
+            },
+
+            // Shared
+            {
+              from: {
+                element: { type: 'shared' },
+              },
+              allow: {
+                to: {
+                  element: { type: 'shared' },
+                },
+              },
+            },
+
+            // Public API enforcement
+            {
+              to: {
+                element: {
+                  type: ['page', 'feature', 'shared'],
+                },
+              },
+              disallow: {
+                to: {
+                  element: {
+                    fileInternalPath: ['!index.ts'],
+                  },
+                },
+              },
+              message: 'Import modules through their public index.ts.',
+            },
+
+            // Cross-slice imports must use aliases
+            {
+              to: {
+                element: {
+                  type: ['page', 'feature', 'shared'],
+                },
+              },
+              disallow: {
+                dependency: {
+                  source: '!@{pages,features,shared}/**',
+                },
+              },
+              message: 'Use path aliases for cross-slice imports.',
+            },
+            // Allow internal dependencies
+            {
+              allow: {
+                dependency: {
+                  relationship: { to: 'internal' },
+                },
+              },
+            },
+
+            // Disallow aliases within the same slice
+            {
+              disallow: {
+                dependency: {
+                  relationship: { to: 'internal' },
+                  source: '@{app,pages,features,shared}/**',
+                },
+              },
+              message: 'Use relative imports within the same slice.',
+            },
+
+            // Disallow importing own Public API
+            {
+              disallow: {
+                dependency: {
+                  relationship: { to: 'internal' },
+                },
+                to: {
+                  element: {
+                    fileInternalPath: 'index.ts',
+                  },
+                },
+              },
+              message: 'Do not import your own slice Public API.',
+            },
+            // Disallow imports of test code by default
+            {
+              disallow: {
+                to: {
+                  file: {
+                    categories: 'test',
+                  },
+                },
+              },
+              message: 'Production code must not import test files.',
+            },
+
+            // Allow test files to import other test files within the same slice
+            {
+              from: {
+                file: {
+                  categories: 'test',
+                },
+              },
+              allow: {
+                to: {
+                  file: {
+                    categories: 'test',
+                  },
+                },
+                dependency: {
+                  relationship: {
+                    to: 'internal',
+                  },
+                },
+              },
+            },
+          ],
+        },
+      ],
+
+      // Import validation
+      'import-x/no-cycle': 'error',
+      'import-x/no-self-import': 'error',
+      'import-x/no-duplicates': 'error',
+      'import-x/no-unresolved': 'error',
+
+      // Explicit named exports
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'ExportAllDeclaration',
+          message: 'Use explicit named exports instead of export *.',
+        },
+      ],
+    },
+  },
+]);
