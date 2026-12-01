@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: Run lint checks without task cache
+        description: Run checks without task cache
         type: boolean
         default: false
 
@@ -23,6 +23,6 @@ concurrency:
 
 jobs:
   ci:
-    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@e422fb89cc90765776d220932f6c0d7bc23ecc23
+    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@6e634920bf6a455fa0fbf5e13c2553a598aaace1
     with:
       force: ${{ inputs.force || false }}
