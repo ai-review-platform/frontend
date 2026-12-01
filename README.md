@@ -223,11 +223,16 @@ npm run check
 - ESLint.
 - Stylelint.
 - Проверку архитектурной структуры.
-- Тесты инфраструктурных правил.
 - Проверку типов.
 - Unit и integration тесты.
 
 Husky автоматически запускает Quality Gate перед каждым Git commit. При наличии ошибок коммит блокируется.
+
+`npm run lint:rules` запускается отдельно при изменениях инфраструктурных правил.
+
+### CI
+
+Workflows в `.github/workflows/` вызывают переиспользуемые workflows из [ai-review-platform/pipeline](https://github.com/ai-review-platform/pipeline) по фиксированному commit SHA. Frontend CI выполняет параллельные проверки, сборку, coverage и Playwright E2E в двух шардах. Infrastructure CI запускается при изменениях инфраструктуры или вручную. Результаты и артефакты доступны в Actions данного репозитория.
 
 ## Тестирование
 
