@@ -325,3 +325,5 @@ npm run test:e2e:report
 - [ ] Мониторинг стоимости и качества LLM.
 - [ ] CI/CD.
 - [ ] Развёртывание приложения.
+
+<!-- Cache recovery experiment: misplaced stylesheet removed. -->
