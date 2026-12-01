@@ -23,7 +23,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
-    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@ce777a31d88f3711e4e87cf51e66479ac3568714
+  pre-merge:
+    name: Pre-merge
+    uses: ai-review-platform/pipeline/.github/workflows/pre-merge.yml@v1.0.0
     with:
+      project: frontend
       force: ${{ inputs.force || false }}
