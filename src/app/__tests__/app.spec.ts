@@ -40,7 +40,6 @@ describe('App', () => {
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
 
-    debugger;
     expect(fixture.componentInstance).toBeTruthy();
   });
 
@@ -67,3 +66,5 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('AI Code Review Assistant');
   });
 });
+
+// Cache recovery experiment: intentional violation removed.
