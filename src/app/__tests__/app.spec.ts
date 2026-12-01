@@ -40,6 +40,7 @@ describe('App', () => {
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
 
+    debugger;
     expect(fixture.componentInstance).toBeTruthy();
   });
 
