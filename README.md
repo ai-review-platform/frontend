@@ -325,3 +325,5 @@ npm run test:e2e:report
 - [ ] Мониторинг стоимости и качества LLM.
 - [ ] CI/CD.
 - [ ] Развёртывание приложения.
+
+<!-- Shared task cache validation: documentation only. -->
