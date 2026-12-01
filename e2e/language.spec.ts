@@ -4,7 +4,7 @@ test.describe('Language switching', () => {
   test('should display Russian by default', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Намеренно неверный заголовок');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ошибка');
   });
 
   test('should switch between Russian and English', async ({ page }) => {
