@@ -24,6 +24,6 @@ concurrency:
 
 jobs:
   ci:
-    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@bc095287742b5cf869fc8e3c45c8e6f1aabecc78
+    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@cd423a0d1c2ee3bf80008f64883eee78b6a93537
     with:
       force: ${{ inputs.force || false }}
