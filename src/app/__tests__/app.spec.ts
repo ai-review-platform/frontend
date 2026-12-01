@@ -37,7 +37,7 @@ describe('App', () => {
     await firstValueFrom(translateService.use('ru'));
   });
 
-  it('should create the app', () => {
+  it('should instantiate the app', () => {
     const fixture = TestBed.createComponent(App);
 
     expect(fixture.componentInstance).toBeTruthy();
