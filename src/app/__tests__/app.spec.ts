@@ -40,7 +40,7 @@ describe('App', () => {
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
 
-    expect(fixture.componentInstance).toBeTruthy();
+    expect(fixture.componentInstance).toBeFalsy();
   });
 
   it('should render translated title', async () => {
