@@ -8,12 +8,16 @@ on:
       - 'eslint.config.*'
       - '.stylelintrc*'
       - 'stylelint.config.*'
-      - 'scripts/**'
+      - 'scripts/eslint/**'
+      - 'scripts/stylelint/**'
+      - 'scripts/architecture/**'
       - 'tsconfig*.json'
       - 'angular.json'
       - 'package.json'
       - 'package-lock.json'
-      - '.github/**'
+      - '.nvmrc'
+      - '.npmrc'
+      - '.github/workflows/infrastructure.yml'
 
   pull_request:
     branches:
@@ -22,12 +26,16 @@ on:
       - 'eslint.config.*'
       - '.stylelintrc*'
       - 'stylelint.config.*'
-      - 'scripts/**'
+      - 'scripts/eslint/**'
+      - 'scripts/stylelint/**'
+      - 'scripts/architecture/**'
       - 'tsconfig*.json'
       - 'angular.json'
       - 'package.json'
       - 'package-lock.json'
-      - '.github/**'
+      - '.nvmrc'
+      - '.npmrc'
+      - '.github/workflows/infrastructure.yml'
 
   workflow_dispatch:
 
