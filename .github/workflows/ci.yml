@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: frontend-ci-${{ github.ref }}
@@ -23,6 +24,6 @@ concurrency:
 
 jobs:
   ci:
-    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@6e634920bf6a455fa0fbf5e13c2553a598aaace1
+    uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@d022f666b307e5c910b76ca69226c9f637162ef7
     with:
       force: ${{ inputs.force || false }}
