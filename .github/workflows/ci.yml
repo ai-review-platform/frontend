@@ -16,7 +16,6 @@ concurrency:
   group: frontend-ci-${{ github.ref }}
   cancel-in-progress: true
 
-
 jobs:
   ci:
     uses: ai-review-platform/pipeline/.github/workflows/frontend.yml@ad47c6f3fe4935a0b70d744989390a6b9b3d752f
