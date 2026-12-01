@@ -146,7 +146,6 @@ npm run format:check
 npm run lint
 npm run lint:styles
 npm run lint:structure
-npm run lint:rules
 npm run check-types
 npm run test:unit
 ```
@@ -176,6 +175,10 @@ Coverage предназначен преимущественно для CI.
 При невозможности выполнения проверки указать причину в итоговом отчёте.
 
 Не утверждать, что проверка пройдена, если она не выполнялась.
+
+### CI
+
+Общие workflows и setup actions поддерживаются в `ai-review-platform/pipeline`. Локальные workflows определяют триггеры и вызывают общую конфигурацию по фиксированному commit SHA. Не дублировать общую CI-логику в frontend. Конфигурации линтеров, тесты и команды npm остаются в frontend. Изменения версии pipeline выполнять отдельным проверяемым изменением.
 
 ## 10. Запрещённые действия
 
