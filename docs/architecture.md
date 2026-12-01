@@ -724,7 +724,6 @@ npm run format:check
 npm run lint
 npm run lint:styles
 npm run lint:structure
-npm run lint:rules
 npm run check-types
 npm run test:unit
 ```
@@ -755,6 +754,7 @@ npm run check
 
 Pre-commit не включает:
 
+- Тесты инфраструктурных правил (`npm run lint:rules`).
 - Coverage.
 - Production build.
 - Playwright E2E.
@@ -790,7 +790,9 @@ CI/CD должен обеспечивать независимую провер�
 
 При наличии соответствующей инфраструктуры могут выполняться LLM Evals.
 
-CI/CD на текущем этапе не настроен. Конкретная конфигурация определяется отдельно.
+Frontend CI использует переиспользуемые workflows из [ai-review-platform/pipeline](https://github.com/ai-review-platform/pipeline), зафиксированные по commit SHA. Триггеры находятся в `.github/workflows/` данного репозитория.
+
+Инфраструктурные тесты (`npm run lint:rules`) выполняются отдельно при изменении конфигураций, правил, инфраструктурных скриптов или зависимостей либо при ручном запуске Infrastructure CI.
 
 Локальные Git hooks не заменяют обязательные серверные проверки.
 
