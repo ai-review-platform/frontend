@@ -125,18 +125,18 @@ Frontend использует адаптированный Feature-Sliced Design
 
 | Диаграмма                                                  | Описание                        |
 | ---------------------------------------------------------- | ------------------------------- |
-| [System Context](docs/diagrams/system-context.svg)         | C4 Level 1                      |
-| [Container Diagram](docs/diagrams/container-diagram.svg)   | C4 Level 2                      |
-| [Backend Components](docs/diagrams/backend-components.svg) | C4 Level 3                      |
-| [Code Review Sequence](docs/diagrams/review-sequence.svg)  | Последовательность анализа кода |
+| [System Context](docs/diagrams/system-context.drawio.svg)         | C4 Level 1                      |
+| [Container Diagram](docs/diagrams/container-diagram.drawio.svg)   | C4 Level 2                      |
+| [Backend Components](docs/diagrams/backend-components.drawio.svg) | C4 Level 3                      |
+| [Code Review Sequence](docs/diagrams/review-sequence.drawio.svg)  | Последовательность анализа кода |
 
 ### System Context
 
-![System Context](docs/diagrams/system-context.svg)
+![System Context](docs/diagrams/system-context.drawio.svg)
 
 ### Container Diagram
 
-![Container Diagram](docs/diagrams/container-diagram.svg)
+![Container Diagram](docs/diagrams/container-diagram.drawio.svg)
 
 ## Локальный запуск
 
@@ -323,5 +323,5 @@ npm run test:e2e:report
 - [ ] Structured Output.
 - [ ] LLM Evals.
 - [ ] Мониторинг стоимости и качества LLM.
-- [ ] CI/CD.
+- [x] CI для проверок изменений через репозиторий `pipeline`.
 - [ ] Развёртывание приложения.
