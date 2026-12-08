@@ -123,7 +123,7 @@ Frontend использует адаптированный Feature-Sliced Design
 
 Диаграммы описывают целевую архитектуру MVP.
 
-+| Диаграмма                                                         | Описание                        |
+| Диаграмма                                                         | Описание                        |
 | ----------------------------------------------------------------- | ------------------------------- |
 | [System Context](docs/diagrams/system-context.drawio.svg)         | C4 Level 1                      |
 | [Container Diagram](docs/diagrams/container-diagram.drawio.svg)   | C4 Level 2                      |
