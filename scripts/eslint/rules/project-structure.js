@@ -10,7 +10,7 @@ const ROOT_FILES = new Set([
 ]);
 
 const FILE_SUFFIX =
-  /\.(component|service|api|store|types|dto|mapper|util|validator|guard|interceptor|directive|pipe|constants|config|spec|mock|fixture)\.ts$/;
+  /(?:\.|-)(component|service|api|store|types|dto|mapper|util|validator|guard|interceptor|directive|pipe|constants|config|test|mock|fixture)\.ts$/;
 /** @type {import('eslint').Rule.RuleModule} */
 module.exports = {
   meta: {
@@ -34,7 +34,7 @@ module.exports = {
 
         const parts = filename.split('/');
         const basename = path.posix.basename(filename);
-        const isTest = basename.endsWith('.spec.ts');
+        const isTest = basename.endsWith('.test.ts');
         const isTestDirectory = parts.includes('__tests__');
 
         const report = (messageId, data) => {
