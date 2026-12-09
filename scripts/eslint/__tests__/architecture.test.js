@@ -427,6 +427,14 @@ test('Architecture rules', async (t) => {
     await expectValid(file);
   });
 
+  await t.test('Allows hyphenated approved file suffix', async () => {
+    const file = `${fixtures.feature}/api/auth-api.ts`;
+
+    await writeFile(file, 'export class AuthApi {}');
+
+    await expectValid(file);
+  });
+
   await t.test('Forbids files outside architecture segments', async () => {
     const file = `${fixtures.feature}/value.constants.ts`;
 
@@ -444,7 +452,7 @@ test('Architecture rules', async (t) => {
   // ==========================================
 
   await t.test('Forbids tests outside __tests__', async () => {
-    const file = `${fixtures.feature}/model/value.spec.ts`;
+    const file = `${fixtures.feature}/model/value.test.ts`;
 
     await writeFile(file, 'export const VALUE = 10;');
 
@@ -456,7 +464,7 @@ test('Architecture rules', async (t) => {
   });
 
   await t.test('Allows tests inside __tests__', async () => {
-    const file = `${fixtures.feature}/__tests__/value.spec.ts`;
+    const file = `${fixtures.feature}/__tests__/value.test.ts`;
 
     await writeFile(file, 'export const VALUE = 10;');
 
@@ -484,7 +492,7 @@ test('Architecture rules', async (t) => {
   });
 
   await t.test('Allows tests to import production code', async () => {
-    const file = `${fixtures.feature}/__tests__/production.spec.ts`;
+    const file = `${fixtures.feature}/__tests__/production.test.ts`;
 
     await writeFile(
       file,

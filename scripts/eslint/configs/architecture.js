@@ -52,7 +52,7 @@ module.exports = defineConfig([
           category: 'test',
         },
         {
-          pattern: '**/*.spec.ts',
+          pattern: '**/*.test.ts',
           category: 'test',
         },
       ],

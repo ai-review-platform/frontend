@@ -231,7 +231,7 @@ Alias `@app` не должен использоваться для обхода 
 | Шаблон       | `*.component.html` |
 | Стили        | `*.component.scss` |
 | Сервис       | `*.service.ts`     |
-| API-сервис   | `*.api.ts`         |
+| API-сервис   | `*-api.ts`         |
 | Хранилище    | `*.store.ts`       |
 | Типы         | `*.types.ts`       |
 | DTO          | `*.dto.ts`         |
@@ -244,7 +244,7 @@ Alias `@app` не должен использоваться для обхода 
 | Pipe         | `*.pipe.ts`        |
 | Константы    | `*.constants.ts`   |
 | Конфигурация | `*.config.ts`      |
-| Тест         | `*.spec.ts`        |
+| Тест         | `*.test.ts`        |
 | Mock         | `*.mock.ts`        |
 | Fixture      | `*.fixture.ts`     |
 
@@ -568,8 +568,8 @@ features/code-review/
 ├── model/
 ├── ui/
 ├── __tests__/
-│   ├── code-review.service.spec.ts
-│   ├── code-review.component.spec.ts
+│   ├── code-review.service.test.ts
+│   ├── code-review.component.test.ts
 │   └── code-review.mock.ts
 └── index.ts
 ```
@@ -578,7 +578,7 @@ Production-код не импортирует тестовый код.
 
 Тесты могут обращаться к внутренним файлам собственного слайса. Внешние архитектурные границы сохраняются.
 
-Файлы `*.spec.ts` внутри Angular `src/` располагаются в `__tests__`.
+Файлы `*.test.ts` внутри Angular `src/` располагаются в `__tests__`.
 
 Основные требования:
 
