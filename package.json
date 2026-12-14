@@ -31,6 +31,8 @@
   },
   "packageManager": "npm@11.19.1",
   "dependencies": {
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.7",
     "i18next": "^27.2.12",
     "i18next-http-backend": "^4.1.2",
     "react": "^19.3.1",
