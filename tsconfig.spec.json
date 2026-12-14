@@ -4,7 +4,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["vitest/globals", "@testing-library/react"]
+    "types": ["vitest/globals", "@testing-library/react", "node"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.mts"]
 }

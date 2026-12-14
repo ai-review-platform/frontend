@@ -1,32 +1,32 @@
-import { useEffect, useState } from 'react';
-import { ru, en } from './translations';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import '@shared/config/i18n';
 
 export function App() {
-  const [language, setLanguage] = useState<'ru' | 'en'>('ru');
-  const translations = language === 'ru' ? ru : en;
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+    document.documentElement.lang = i18n.resolvedLanguage ?? 'ru';
+  }, [i18n.resolvedLanguage]);
 
   return (
     <>
-      <h1>{translations.app.title}</h1>
+      <h1>{t('app.title')}</h1>
       <button
         type="button"
         onClick={() => {
-          setLanguage('ru');
+          void i18n.changeLanguage('ru');
         }}
       >
-        {translations.language.russian}
+        {t('language.russian')}
       </button>
       <button
         type="button"
         onClick={() => {
-          setLanguage('en');
+          void i18n.changeLanguage('en');
         }}
       >
-        {translations.language.english}
+        {t('language.english')}
       </button>
     </>
   );

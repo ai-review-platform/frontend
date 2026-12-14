@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/app';
 
@@ -8,6 +8,8 @@ if (!root) {
 }
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <Suspense fallback={<div role="status" aria-busy="true" />}>
+      <App />
+    </Suspense>
   </StrictMode>,
 );

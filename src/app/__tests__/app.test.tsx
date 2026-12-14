@@ -1,23 +1,60 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { createInstance } from 'i18next';
+import { I18nextProvider } from 'react-i18next';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../app';
+
+vi.mock('@shared/config/i18n', () => ({}));
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function loadTranslation(language: 'ru' | 'en'): Record<string, unknown> {
+  const file = resolve('public', 'i18n', `${language}.json`);
+  const translation: unknown = JSON.parse(readFileSync(file, 'utf8'));
+  if (!isRecord(translation)) {
+    throw new Error(`Invalid translation file: ${language}`);
+  }
+  return translation;
+}
+
+async function renderApp() {
+  const i18n = createInstance();
+  await i18n.init({
+    resources: {
+      ru: { translation: loadTranslation('ru') },
+      en: { translation: loadTranslation('en') },
+    },
+    lng: 'ru',
+    fallbackLng: 'en',
+    initAsync: false,
+  });
+  return render(
+    <I18nextProvider i18n={i18n}>
+      <App />
+    </I18nextProvider>,
+  );
+}
 
 describe('App', () => {
   afterEach(cleanup);
-  it('renders the Russian title by default', () => {
-    render(<App />);
+  it('renders the Russian title by default', async () => {
+    await renderApp();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'ИИ-ассистент для ревью кода',
     );
   });
 
-  it('switches between Russian and English', () => {
-    render(<App />);
+  it('switches between Russian and English', async () => {
+    await renderApp();
     fireEvent.click(screen.getByRole('button', { name: 'Английский' }));
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('AI Code Review Assistant');
+    expect(await screen.findByRole('heading', { name: 'AI Code Review Assistant' })).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Russian' }));
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
-      'ИИ-ассистент для ревью кода',
-    );
+    expect(
+      await screen.findByRole('heading', { name: 'ИИ-ассистент для ревью кода' }),
+    ).toBeDefined();
   });
 });

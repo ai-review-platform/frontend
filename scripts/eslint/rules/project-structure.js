@@ -2,7 +2,7 @@ const path = require('node:path');
 
 const SEGMENTS = new Set(['ui', 'api', 'model', 'lib', 'config', '__tests__']);
 
-const ROOT_FILES = new Set(['src/main.tsx', 'src/app/app.tsx', 'src/app/translations.ts']);
+const ROOT_FILES = new Set(['src/main.tsx', 'src/app/app.tsx']);
 
 const FILE_SUFFIX =
   /(?:\.|-)(component|service|api|store|types|dto|mapper|util|validator|guard|interceptor|directive|pipe|constants|config|test|mock|fixture)\.tsx?$/;
