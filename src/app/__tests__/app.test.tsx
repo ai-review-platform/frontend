@@ -1,12 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createInstance } from 'i18next';
-import { I18nextProvider } from 'react-i18next';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { i18n } from '@shared/config/i18n';
 import { App } from '../app';
+import { AppProviders } from '../providers/app-providers';
 
-vi.mock('@shared/config/i18n', () => ({}));
+vi.mock('@shared/config/i18n', async () => {
+  const { createInstance } = await import('i18next');
+  return { i18n: createInstance() };
+});
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -21,8 +24,7 @@ function loadTranslation(language: 'ru' | 'en'): Record<string, unknown> {
   return translation;
 }
 
-async function renderApp() {
-  const i18n = createInstance();
+beforeAll(async () => {
   await i18n.init({
     resources: {
       ru: { translation: loadTranslation('ru') },
@@ -32,10 +34,14 @@ async function renderApp() {
     fallbackLng: 'en',
     initAsync: false,
   });
+});
+
+async function renderApp() {
+  await i18n.changeLanguage('ru');
   return render(
-    <I18nextProvider i18n={i18n}>
+    <AppProviders>
       <App />
-    </I18nextProvider>,
+    </AppProviders>,
   );
 }
 

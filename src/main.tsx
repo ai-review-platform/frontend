@@ -1,6 +1,7 @@
-import { StrictMode, Suspense } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/app';
+import { AppProviders } from './app/providers/app-providers';
 
 const root = document.getElementById('root');
 if (!root) {
@@ -8,8 +9,8 @@ if (!root) {
 }
 createRoot(root).render(
   <StrictMode>
-    <Suspense fallback={<div role="status" aria-busy="true" />}>
+    <AppProviders>
       <App />
-    </Suspense>
+    </AppProviders>
   </StrictMode>,
 );
