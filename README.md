@@ -32,19 +32,16 @@
 
 ### Frontend
 
-- Angular
-- TypeScript
-- Angular Signals
-- RxJS
-- Angular Router
-- Angular HttpClient
-- SCSS
-- ngx-translate
+- React 19, TypeScript и Vite
+- TanStack Query для серверного состояния
+- TanStack Form установлен для будущих форм
+- Fetch API и CSS
+- i18next, react-i18next и i18next-http-backend
 
 ### Тестирование
 
 - Vitest
-- Angular TestBed
+- React Testing Library
 - jsdom
 - Vitest Coverage V8
 - Playwright
@@ -53,7 +50,6 @@
 ### Code Quality
 
 - ESLint
-- Angular ESLint
 - TypeScript ESLint
 - Stylelint
 - Prettier
@@ -78,7 +74,7 @@
 
 ## Архитектура
 
-Frontend использует адаптированный Feature-Sliced Design для Angular.
+Frontend использует адаптированный Feature-Sliced Design для React. В `src/main.tsx` компонент `AppProviders` подключает локализацию и клиент TanStack Query.
 
 Основные слои:
 
@@ -104,13 +100,18 @@ Frontend использует адаптированный Feature-Sliced Design
 │   ├── eslint/
 │   └── stylelint/
 ├── src/
+│   ├── main.tsx
+│   ├── index.html
+│   ├── styles.css
 │   └── app/
-│       ├── pages/
+│       ├── app.tsx
+│       ├── providers/
+│       ├── __tests__/
 │       ├── features/
 │       └── shared/
 ├── .husky/               # Git hooks
 ├── AGENTS.md
-├── angular.json
+├── vite.config.mts
 ├── eslint.config.js
 ├── stylelint.config.mjs
 ├── playwright.config.ts
@@ -142,8 +143,8 @@ Frontend использует адаптированный Feature-Sliced Design
 
 ### Требования
 
-- Node.js совместимой с Angular версии.
-- npm.
+- Node.js 24.22.3 (см. `.nvmrc`).
+- npm 11.19.1 (см. `package.json`).
 - Git.
 
 ### Установка зависимостей
@@ -232,7 +233,7 @@ Husky автоматически запускает Quality Gate перед ка
 
 ### CI
 
-Workflows в `.github/workflows/` вызывают переиспользуемые workflows из [ai-review-platform/pipeline](https://github.com/ai-review-platform/pipeline) по фиксированному commit SHA. Frontend CI выполняет параллельные проверки, сборку, coverage и Playwright E2E в двух шардах. Infrastructure CI запускается при изменениях инфраструктуры или вручную. Результаты и артефакты доступны в Actions данного репозитория.
+Workflows в `.github/workflows/` вызывают переиспользуемые workflows из [ai-review-platform/pipeline](https://github.com/ai-review-platform/pipeline) по тегу `v1.0.0`. Frontend CI выполняет параллельные проверки, сборку, coverage и Playwright E2E в двух шардах. Infrastructure CI запускается вручную. Результаты и артефакты доступны в Actions данного репозитория.
 
 ## Тестирование
 
@@ -299,7 +300,7 @@ npm run test:e2e:report
 - `public/i18n/ru.json`
 - `public/i18n/en.json`
 
-Пользовательские тексты добавляются через ngx-translate.
+В компонентах используйте `useTranslation()` из `react-i18next`. Конфигурация находится в `src/app/shared/config/i18n/`. Словари загружаются по HTTP из `/i18n/`. Основной язык — русский, резервный — английский.
 
 ## Безопасность
 
