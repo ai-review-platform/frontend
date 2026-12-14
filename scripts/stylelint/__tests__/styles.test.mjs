@@ -74,8 +74,8 @@ test('Stylelint rules', async (t) => {
     await expectValid('');
   });
 
-  await t.test('Forbids ng-deep', async () => {
-    await expectInvalid('::ng-deep .card { color: red; }', 'selector-disallowed-list');
+  await t.test('Forbids unknown pseudo elements', async () => {
+    await expectInvalid('::ng-deep .card { color: red; }', 'selector-pseudo-element-no-unknown');
   });
 
   await t.test('Forbids excessive nesting', async () => {

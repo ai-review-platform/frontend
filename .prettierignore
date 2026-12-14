@@ -1,4 +1,7 @@
 node_modules/
+node_modules-angular-backup/
+src/node_modules/
+src/coverage/
 dist/
 .angular/
 coverage/

@@ -18,6 +18,9 @@ async function collectFiles(directory) {
     const target = path.join(directory, entry.name);
 
     if (entry.isDirectory()) {
+      if (entry.name === 'node_modules' || entry.name === 'coverage') {
+        continue;
+      }
       files.push(...(await collectFiles(target)));
     } else if (entry.isFile()) {
       files.push(target);

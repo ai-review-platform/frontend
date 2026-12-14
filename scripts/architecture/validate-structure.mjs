@@ -1,11 +1,6 @@
-const ROOT_FILES = new Set([
-  'src/index.html',
-  'src/styles.scss',
-  'src/app/app.html',
-  'src/app/app.scss',
-]);
+const ROOT_FILES = new Set(['src/index.html', 'src/styles.css']);
 
-const COMPONENT_FILE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.component\.(html|scss|css)$/;
+const COMPONENT_FILE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.component\.css$/;
 
 function isUiSegment(parts) {
   const layer = parts[2];
@@ -28,7 +23,7 @@ export function validateStructure(files) {
   const errors = [];
 
   for (const file of normalizedFiles) {
-    if (!/\.(html|scss|css)$/.test(file)) {
+    if (!file.endsWith('.css')) {
       continue;
     }
 
@@ -53,17 +48,17 @@ export function validateStructure(files) {
       errors.push({
         file,
         code: 'INVALID_SEGMENT',
-        message: 'Component templates and styles must be located in ui.',
+        message: 'Component styles must be located in ui.',
       });
     }
 
-    const componentFile = file.replace(/\.(html|scss|css)$/, '.ts');
+    const componentFile = file.replace(/\.css$/, '.tsx');
 
     if (!knownFiles.has(componentFile)) {
       errors.push({
         file,
         code: 'MISSING_COMPONENT',
-        message: 'Corresponding TypeScript component was not found.',
+        message: 'Corresponding TSX component was not found.',
       });
     }
   }
