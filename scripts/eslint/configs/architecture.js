@@ -40,6 +40,10 @@ module.exports = defineConfig([
           category: 'app',
         },
         {
+          pattern: 'src/app/providers/*.tsx',
+          category: 'app',
+        },
+        {
           pattern: 'src/app/__tests__/**',
           category: 'app',
         },

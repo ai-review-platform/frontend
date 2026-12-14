@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import '@shared/config/i18n';
 
 export function App() {
   const { t, i18n } = useTranslation();

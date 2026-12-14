@@ -50,6 +50,10 @@ module.exports = {
 
         const layer = parts[2];
 
+        if (layer === 'providers' && parts.length === 4 && basename.endsWith('-providers.tsx')) {
+          return;
+        }
+
         if (layer === 'features' || layer === 'pages') {
           const segment = parts[4];
 
