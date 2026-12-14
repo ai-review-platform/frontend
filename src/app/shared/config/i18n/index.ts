@@ -1,1 +1,1 @@
-export { i18nProviders } from './i18n.config';
+export { i18n } from './i18n.config';

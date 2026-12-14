@@ -2,15 +2,10 @@ const path = require('node:path');
 
 const SEGMENTS = new Set(['ui', 'api', 'model', 'lib', 'config', '__tests__']);
 
-const ROOT_FILES = new Set([
-  'src/main.ts',
-  'src/app/app.ts',
-  'src/app/app.config.ts',
-  'src/app/app.routes.ts',
-]);
+const ROOT_FILES = new Set(['src/main.tsx', 'src/app/app.tsx']);
 
 const FILE_SUFFIX =
-  /\.(component|service|api|store|types|dto|mapper|util|validator|guard|interceptor|directive|pipe|constants|config|spec|mock|fixture)\.ts$/;
+  /(?:\.|-)(component|service|api|store|types|dto|mapper|util|validator|guard|interceptor|directive|pipe|constants|config|test|mock|fixture)\.tsx?$/;
 /** @type {import('eslint').Rule.RuleModule} */
 module.exports = {
   meta: {
@@ -34,7 +29,7 @@ module.exports = {
 
         const parts = filename.split('/');
         const basename = path.posix.basename(filename);
-        const isTest = basename.endsWith('.spec.ts');
+        const isTest = /\.test\.tsx?$/.test(basename);
         const isTestDirectory = parts.includes('__tests__');
 
         const report = (messageId, data) => {

@@ -3,7 +3,7 @@ const checkFile = require('eslint-plugin-check-file');
 
 module.exports = defineConfig([
   {
-    files: ['src/**/*.ts'],
+    files: ['src/**/*.{ts,tsx}'],
 
     plugins: {
       'check-file': checkFile,
@@ -37,7 +37,7 @@ module.exports = defineConfig([
 
         {
           selector: 'function',
-          format: ['camelCase'],
+          format: ['camelCase', 'PascalCase'],
         },
 
         {
@@ -77,7 +77,7 @@ module.exports = defineConfig([
       'check-file/filename-naming-convention': [
         'error',
         {
-          'src/**/*.ts': 'KEBAB_CASE',
+          'src/**/*.{ts,tsx}': 'KEBAB_CASE',
         },
         {
           ignoreMiddleExtensions: true,

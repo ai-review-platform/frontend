@@ -2,7 +2,13 @@
 export default {
   extends: ['stylelint-config-standard-scss'],
 
-  ignoreFiles: ['node_modules/**', 'dist/**', 'coverage/**', '.angular/**'],
+  ignoreFiles: [
+    'node_modules/**',
+    'src/node_modules/**',
+    'dist/**',
+    'coverage/**',
+    'src/coverage/**',
+  ],
 
   rules: {
     // Naming conventions
@@ -21,15 +27,5 @@ export default {
     'declaration-block-no-duplicate-properties': true,
     'no-duplicate-selectors': true,
     'block-no-empty': true,
-
-    // Angular
-    'selector-pseudo-element-no-unknown': [
-      true,
-      {
-        ignorePseudoElements: ['ng-deep'],
-      },
-    ],
-
-    'selector-disallowed-list': ['/::ng-deep/'],
   },
 };

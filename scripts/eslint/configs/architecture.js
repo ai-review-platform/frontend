@@ -7,7 +7,7 @@ const rootPath = path.resolve(__dirname, '../../..');
 
 module.exports = defineConfig([
   {
-    files: ['src/**/*.ts'],
+    files: ['src/**/*.{ts,tsx}'],
 
     plugins: {
       boundaries,
@@ -36,7 +36,7 @@ module.exports = defineConfig([
       // Individual files
       'boundaries/files': [
         {
-          pattern: 'src/app/*.ts',
+          pattern: 'src/app/*.{ts,tsx}',
           category: 'app',
         },
         {
@@ -44,7 +44,7 @@ module.exports = defineConfig([
           category: 'app',
         },
         {
-          pattern: 'src/main.ts',
+          pattern: 'src/main.tsx',
           category: 'bootstrap',
         },
         {
@@ -52,7 +52,7 @@ module.exports = defineConfig([
           category: 'test',
         },
         {
-          pattern: '**/*.spec.ts',
+          pattern: '**/*.test.ts',
           category: 'test',
         },
       ],
@@ -70,10 +70,10 @@ module.exports = defineConfig([
         },
       },
 
-      'import-x/extensions': ['.ts', '.js'],
+      'import-x/extensions': ['.ts', '.tsx', '.js'],
 
       'import-x/parsers': {
-        '@typescript-eslint/parser': ['.ts'],
+        '@typescript-eslint/parser': ['.ts', '.tsx'],
       },
     },
 

@@ -390,7 +390,7 @@ test('Architecture rules', async (t) => {
   await t.test('Allows observable naming', async () => {
     const file = `${fixtures.feature}/model/observable.store.ts`;
 
-    await writeFile(file, "import { of } from 'rxjs'; export const reviews$ = of(10);");
+    await writeFile(file, 'export const reviews$ = 10;');
 
     await expectValid(file);
   });
@@ -427,6 +427,14 @@ test('Architecture rules', async (t) => {
     await expectValid(file);
   });
 
+  await t.test('Allows hyphenated approved file suffix', async () => {
+    const file = `${fixtures.feature}/api/auth-api.ts`;
+
+    await writeFile(file, 'export function checkSession() { return true; }');
+
+    await expectValid(file);
+  });
+
   await t.test('Forbids files outside architecture segments', async () => {
     const file = `${fixtures.feature}/value.constants.ts`;
 
@@ -444,7 +452,7 @@ test('Architecture rules', async (t) => {
   // ==========================================
 
   await t.test('Forbids tests outside __tests__', async () => {
-    const file = `${fixtures.feature}/model/value.spec.ts`;
+    const file = `${fixtures.feature}/model/value.test.ts`;
 
     await writeFile(file, 'export const VALUE = 10;');
 
@@ -456,7 +464,7 @@ test('Architecture rules', async (t) => {
   });
 
   await t.test('Allows tests inside __tests__', async () => {
-    const file = `${fixtures.feature}/__tests__/value.spec.ts`;
+    const file = `${fixtures.feature}/__tests__/value.test.ts`;
 
     await writeFile(file, 'export const VALUE = 10;');
 
@@ -484,7 +492,7 @@ test('Architecture rules', async (t) => {
   });
 
   await t.test('Allows tests to import production code', async () => {
-    const file = `${fixtures.feature}/__tests__/production.spec.ts`;
+    const file = `${fixtures.feature}/__tests__/production.test.ts`;
 
     await writeFile(
       file,
@@ -497,108 +505,13 @@ test('Architecture rules', async (t) => {
     await expectValid(file);
   });
 
-  // ==========================================
-  // HTTP client isolation
-  // ==========================================
-
-  await t.test('Forbids HttpClient outside api', async () => {
-    const file = `${fixtures.feature}/model/http.service.ts`;
-
+  await t.test('Forbids nested ternary in TSX', async () => {
+    const file = `${fixtures.feature}/ui/conditional.component.tsx`;
     await writeFile(
       file,
-      `
-      import type { HttpClient } from '@angular/common/http';
-      export type Client = HttpClient;
-      `,
+      'export function Conditional({ value }: { value: number }) { return <div>{value ? 1 : value === 0 ? 2 : 3}</div>; }',
     );
-
-    await expectInvalid(file, 'project/http-client-location');
-  });
-
-  await t.test('Allows HttpClient inside api', async () => {
-    const file = `${fixtures.feature}/api/http.api.ts`;
-
-    await writeFile(
-      file,
-      `
-      import type { HttpClient } from '@angular/common/http';
-      export type Client = HttpClient;
-      `,
-    );
-
-    await expectValid(file);
-  });
-
-  await t.test('Allows HttpClient in shared api', async () => {
-    const file = 'shared/api/architecture-test/http.api.ts';
-    const directory = path.join(app, 'shared/api/architecture-test');
-
-    await fs.mkdir(path.dirname(directory), { recursive: true });
-    await fs.mkdir(directory);
-
-    createdDirectories.push(directory);
-
-    await writeFile(
-      file,
-      `
-      import type { HttpClient } from '@angular/common/http';
-      export type Client = HttpClient;
-      `,
-    );
-
-    await expectValid(file);
-  });
-
-  // ==========================================
-  // Angular template rules
-  // ==========================================
-
-  await t.test('Allows simple template ternary', async () => {
-    const file = `${fixtures.feature}/ui/simple.component.html`;
-
-    await writeFile(file, '<div>{{ a ? b : c }}</div>');
-
-    await expectValid(file);
-  });
-
-  await t.test('Forbids nested template ternary', async () => {
-    const file = `${fixtures.feature}/ui/nested.component.html`;
-
-    await writeFile(file, '<div>{{ a ? b : c ? d : e }}</div>');
-
-    await expectInvalid(file, 'project/no-nested-template-ternary');
-  });
-
-  await t.test('Forbids nested ternary in true branch', async () => {
-    const file = `${fixtures.feature}/ui/nested-true.component.html`;
-
-    await writeFile(file, '<div>{{ a ? (b ? c : d) : e }}</div>');
-
-    await expectInvalid(file, 'project/no-nested-template-ternary');
-  });
-
-  await t.test('Allows independent template ternaries', async () => {
-    const file = `${fixtures.feature}/ui/independent.component.html`;
-
-    await writeFile(file, '<div>{{ a ? b : c }} {{ d ? e : f }}</div>');
-
-    await expectValid(file);
-  });
-
-  await t.test('Forbids nested ternary in property binding', async () => {
-    const file = `${fixtures.feature}/ui/binding.component.html`;
-
-    await writeFile(file, '<div [title]="a ? b : c ? d : e"></div>');
-
-    await expectInvalid(file, 'project/no-nested-template-ternary');
-  });
-
-  await t.test('Allows logical expressions in templates', async () => {
-    const file = `${fixtures.feature}/ui/logical.component.html`;
-
-    await writeFile(file, '<div [hidden]="a && b && c"></div>');
-
-    await expectValid(file);
+    await expectInvalid(file, 'no-nested-ternary');
   });
 
   // ==========================================

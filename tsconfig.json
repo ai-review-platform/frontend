@@ -11,8 +11,10 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "experimentalDecorators": true,
-    "importHelpers": true,
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "moduleResolution": "bundler",
     "target": "ES2022",
     "module": "preserve",
     "paths": {
@@ -21,12 +23,6 @@
       "@features/*": ["./src/app/features/*"],
       "@shared/*": ["./src/app/shared/*"]
     }
-  },
-  "angularCompilerOptions": {
-    "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "strictTemplates": true
   },
   "files": [],
   "references": [
