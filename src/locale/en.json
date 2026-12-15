@@ -1,0 +1,14 @@
+{
+  "app": {
+    "title": "AI Code Review Assistant"
+  },
+  "language": {
+    "russian": "Russian",
+    "english": "English"
+  },
+  "notFound": {
+    "heading": "404 — Page not found",
+    "description": "The page may have been deleted or moved.",
+    "returnHome": "Return home"
+  }
+}

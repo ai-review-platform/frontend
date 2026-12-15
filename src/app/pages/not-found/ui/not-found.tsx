@@ -1,7 +1,9 @@
 import { Blankslate, Stack } from '@primer/react/experimental';
 import { SearchIcon } from '@primer/octicons-react';
+import { useTranslation } from 'react-i18next';
 
 export const NotFoundPage = () => {
+  const { t } = useTranslation();
   return (
     <Stack
       direction="vertical"
@@ -20,13 +22,11 @@ export const NotFoundPage = () => {
           <SearchIcon size={48} />
         </Blankslate.Visual>
 
-        <Blankslate.Heading>404 — Страница не найдена</Blankslate.Heading>
+        <Blankslate.Heading>{t('notFound.heading')}</Blankslate.Heading>
 
-        <Blankslate.Description>
-          Возможно, страница была удалена или перемещена.
-        </Blankslate.Description>
+        <Blankslate.Description>{t('notFound.description')}</Blankslate.Description>
 
-        <Blankslate.PrimaryAction href="/">Вернуться на главную</Blankslate.PrimaryAction>
+        <Blankslate.PrimaryAction href="/">{t('notFound.returnHome')}</Blankslate.PrimaryAction>
       </Blankslate>
     </Stack>
   );

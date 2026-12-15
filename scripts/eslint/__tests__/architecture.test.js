@@ -510,6 +510,33 @@ test('Architecture rules', async (t) => {
     await expectInvalid(file, 'no-nested-ternary');
   });
 
+  await t.test('Forbids untranslated JSX text', async () => {
+    const file = `${fixtures.feature}/ui/untranslated-text.tsx`;
+    await writeFile(file, 'export function Message() { return <p>Страница не найдена</p>; }');
+    await expectInvalid(file, 'project/no-untranslated-text');
+  });
+
+  await t.test('Forbids untranslated user-facing attributes', async () => {
+    const file = `${fixtures.feature}/ui/untranslated-attribute.tsx`;
+    await writeFile(file, 'export function Search() { return <input aria-label="Search" />; }');
+    await expectInvalid(file, 'project/no-untranslated-text');
+  });
+
+  await t.test('Allows translated JSX and technical attributes', async () => {
+    const file = `${fixtures.feature}/ui/translated-text.tsx`;
+    await writeFile(
+      file,
+      "import { useTranslation } from 'react-i18next'; export function Message() { const { t } = useTranslation(); return <p data-testid=\"message\" title={t('app.title')}>{t('app.title')}</p>; }",
+    );
+    await expectValid(file);
+  });
+
+  await t.test('Allows test expectations with literal text', async () => {
+    const file = `${fixtures.feature}/__tests__/text.test.tsx`;
+    await writeFile(file, 'export const expected = <p>Expected text</p>;');
+    await expectValid(file);
+  });
+
   // ==========================================
   // Feature flags
   // ==========================================
