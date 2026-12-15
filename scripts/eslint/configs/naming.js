@@ -24,6 +24,12 @@ module.exports = defineConfig([
           modifiers: ['const'],
           format: ['camelCase', 'UPPER_CASE'],
         },
+        {
+          selector: 'variable',
+          modifiers: ['const'],
+          types: ['function'],
+          format: ['camelCase', 'PascalCase'],
+        },
 
         {
           selector: ['variable', 'classProperty'],

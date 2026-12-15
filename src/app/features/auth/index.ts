@@ -1,1 +1,1 @@
-export { checkSession } from './api/auth-api';
+export { useSession } from './api/use-session';
