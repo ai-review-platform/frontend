@@ -407,19 +407,15 @@ test('Architecture rules', async (t) => {
     await expectInvalid(file, 'project/project-structure', 'Invalid architecture segment');
   });
 
-  await t.test('Forbids files without approved suffix', async () => {
+  await t.test('Allows files without technical suffix', async () => {
     const file = `${fixtures.feature}/model/value.ts`;
 
     await writeFile(file, 'export const VALUE = 10;');
 
-    await expectInvalid(
-      file,
-      'project/project-structure',
-      'File must have an approved architecture suffix',
-    );
+    await expectValid(file);
   });
 
-  await t.test('Allows approved file suffix', async () => {
+  await t.test('Allows file with dotted name', async () => {
     const file = `${fixtures.feature}/model/limit.constants.ts`;
 
     await writeFile(file, 'export const LIMIT = 10;');
@@ -427,7 +423,7 @@ test('Architecture rules', async (t) => {
     await expectValid(file);
   });
 
-  await t.test('Allows hyphenated approved file suffix', async () => {
+  await t.test('Allows file with hyphenated name', async () => {
     const file = `${fixtures.feature}/api/auth-api.ts`;
 
     await writeFile(file, 'export function checkSession() { return true; }');

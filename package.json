@@ -8,7 +8,7 @@
     "check": "npm run format:check && npm run lint && npm run lint:styles && npm run lint:structure && npm run check-types && npm run test:unit",
     "test": "vitest",
     "test:unit": "vitest run",
-    "lint": "eslint . --max-warnings=0",
+    "lint": "eslint . --max-warnings=0 && echo All files passed linting!",
     "lint:fix": "eslint . --fix",
     "check-types": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
     "format": "prettier --write .",
@@ -31,12 +31,16 @@
   },
   "packageManager": "npm@11.19.1",
   "dependencies": {
+    "@primer/octicons-react": "^19.43.1",
+    "@primer/primitives": "^11.10.1",
+    "@primer/react": "^38.49.0",
     "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-query": "^5.108.7",
     "i18next": "^27.2.12",
     "i18next-http-backend": "^4.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.7",
     "react-i18next": "^18.0.3"
   },
   "devDependencies": {

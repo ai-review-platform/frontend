@@ -19,6 +19,7 @@ export default defineConfig({
   server: { port: 4200 },
   test: {
     environment: 'jsdom',
+    server: { deps: { inline: ['@primer/react'] } },
     include: ['**/*.test.tsx'],
     coverage: { reportsDirectory: '../coverage' },
   },
