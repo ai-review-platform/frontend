@@ -25,7 +25,8 @@ concurrency:
 jobs:
   pre-merge:
     name: Pre-merge
-    uses: ai-review-platform/pipeline/.github/workflows/pre-merge.yml@v1.0.0
+    uses: ai-review-platform/pipeline/.github/workflows/pre-merge.yml@v1.1.0
     with:
       project: frontend
       force: ${{ inputs.force || false }}
+      enable-e2e: false
