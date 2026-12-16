@@ -10,5 +10,6 @@ module.exports = {
   rules: {
     'project-structure': require('./rules/project-structure.js'),
     'feature-flags': require('./rules/feature-flags.js'),
+    'no-untranslated-text': require('./rules/no-untranslated-text.js'),
   },
 };

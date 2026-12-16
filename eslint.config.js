@@ -44,7 +44,11 @@ module.exports = defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     plugins: { project },
-    rules: { 'project/project-structure': 'error', 'project/feature-flags': 'error' },
+    rules: {
+      'project/project-structure': 'error',
+      'project/feature-flags': 'error',
+      'project/no-untranslated-text': 'error',
+    },
   },
   prettier,
 ]);

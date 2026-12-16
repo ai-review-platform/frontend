@@ -10,6 +10,7 @@ export default defineConfig({
       '@pages': fileURLToPath(new URL('./src/app/pages/', import.meta.url)),
       '@features': fileURLToPath(new URL('./src/app/features/', import.meta.url)),
       '@shared': fileURLToPath(new URL('./src/app/shared/', import.meta.url)),
+      '@locale': fileURLToPath(new URL('./src/locale/', import.meta.url)),
     },
   },
   root: 'src',

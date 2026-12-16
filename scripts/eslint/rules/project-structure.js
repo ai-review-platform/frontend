@@ -44,6 +44,9 @@ module.exports = {
         if (layer === 'providers' && parts.length === 4 && basename.endsWith('-providers.tsx')) {
           return;
         }
+        if (layer === 'router' && parts.length === 4 && /\.tsx?$/.test(basename)) {
+          return;
+        }
 
         if (layer === 'features' || layer === 'pages') {
           const segment = parts[4];

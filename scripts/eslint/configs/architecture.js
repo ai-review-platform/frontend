@@ -48,12 +48,24 @@ module.exports = defineConfig([
           category: 'app',
         },
         {
+          pattern: 'src/app/router/*.{ts,tsx}',
+          category: 'app',
+        },
+        {
           pattern: 'src/main.tsx',
           category: 'bootstrap',
         },
         {
+          pattern: 'src/app/shared/lib/test-utils/**',
+          category: 'test-utils',
+        },
+        {
           pattern: '**/__tests__/**',
           category: 'test',
+        },
+        {
+          pattern: 'src/locale/*.json',
+          category: 'locale',
         },
         {
           pattern: '**/*.test.ts',
@@ -153,9 +165,14 @@ module.exports = defineConfig([
                 element: { type: 'shared' },
               },
               allow: {
-                to: {
-                  element: { type: 'shared' },
-                },
+                to: [
+                  {
+                    element: { type: 'shared' },
+                  },
+                  {
+                    file: { categories: 'locale' },
+                  },
+                ],
               },
             },
 
@@ -253,6 +270,37 @@ module.exports = defineConfig([
                   relationship: {
                     to: 'internal',
                   },
+                },
+              },
+            },
+            // Allow test utilities to import application infrastructure
+            {
+              from: {
+                file: { categories: 'test-utils' },
+              },
+              allow: {
+                to: {
+                  file: { categories: 'app' },
+                },
+              },
+            },
+            // Disallow importing test utilities by default
+            {
+              disallow: {
+                to: {
+                  file: { categories: 'test-utils' },
+                },
+              },
+            },
+
+            // Allow tests and test utilities to import test utilities
+            {
+              from: {
+                file: { categories: ['test', 'test-utils'] },
+              },
+              allow: {
+                to: {
+                  file: { categories: 'test-utils' },
                 },
               },
             },
