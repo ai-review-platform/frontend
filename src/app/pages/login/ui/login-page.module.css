@@ -1,0 +1,15 @@
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--fgColor-muted);
+  font-size: 14px;
+}
+
+.separator::before,
+.separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--borderColor-default);
+}

@@ -1,6 +1,6 @@
 const ROOT_FILES = new Set(['src/index.html', 'src/styles.css']);
 
-const COMPONENT_FILE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.component\.css$/;
+const COMPONENT_FILE_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.module\.css$/;
 
 function isUiSegment(parts) {
   const layer = parts[2];
@@ -52,7 +52,7 @@ export function validateStructure(files) {
       });
     }
 
-    const componentFile = file.replace(/\.css$/, '.tsx');
+    const componentFile = file.replace(/\.module\.css$/, '.tsx');
 
     if (!knownFiles.has(componentFile)) {
       errors.push({

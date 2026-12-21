@@ -17,7 +17,15 @@ export default defineConfig({
   publicDir: '../public',
   cacheDir: '../node_modules/.vite',
   build: { outDir: '../dist', emptyOutDir: true },
-  server: { port: 4200 },
+  server: {
+    port: 4200,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     server: { deps: { inline: ['@primer/react'] } },
