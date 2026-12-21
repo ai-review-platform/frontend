@@ -10,5 +10,36 @@
     "heading": "404 — Page not found",
     "description": "The page may have been deleted or moved.",
     "returnHome": "Return home"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "or": "or",
+    "github": "Sign in with GitHub",
+    "noAccount": "Don't have an account?",
+    "register": "Sign up",
+    "errors": {
+      "emailRequired": "Enter your email address",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Enter your password",
+      "invalidCredentials": "Incorrect email or password",
+      "emailTooLong": "Email must not exceed 254 characters"
+    }
+  },
+  "notification": {
+    "close": "Close notification"
+  },
+  "errors": {
+    "forbidden": "You do not have permission to perform this action",
+    "notFound": "The requested resource was not found",
+    "conflict": "A data conflict occurred",
+    "internalServerError": "Internal server error",
+    "serviceUnavailable": "The service is temporarily unavailable",
+    "networkError": "Unable to connect to the server",
+    "unknown": "Something went wrong. Please try again later"
   }
 }

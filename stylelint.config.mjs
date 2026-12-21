@@ -13,7 +13,8 @@ export default {
   rules: {
     // Naming conventions
     'selector-class-pattern': '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$',
-    'custom-property-pattern': '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$',
+    'custom-property-pattern':
+      '^(?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*|(?:bgColor|fgColor|borderColor)-[a-zA-Z0-9-]+)$',
     'scss/dollar-variable-pattern': '^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$',
 
     // Specificity

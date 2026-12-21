@@ -41,7 +41,7 @@ module.exports = {
 
         const layer = parts[2];
 
-        if (layer === 'providers' && parts.length === 4 && basename.endsWith('-providers.tsx')) {
+        if (layer === 'providers' && parts.length === 4 && /-providers?\.tsx$/.test(basename)) {
           return;
         }
         if (layer === 'router' && parts.length === 4 && /\.tsx?$/.test(basename)) {

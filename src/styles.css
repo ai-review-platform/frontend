@@ -1,3 +1,8 @@
 :root {
   font-family: system-ui, sans-serif;
 }
+
+input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px var(--bgColor-default) inset;
+  -webkit-text-fill-color: var(--fgColor-default);
+}
